@@ -6,13 +6,11 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 const app = express();
+const path = require("path");
 
 app.use(cors());
 app.use(express.json());
-
-app.get("/", (req, res) => {
-    res.send("ContribEasy AI Server is running!");
-});
+app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 app.post("/api/explain", async (req, res) => {
     try {

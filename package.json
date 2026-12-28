@@ -2,7 +2,7 @@
   "name": "sosc-challenge-2",
   "version": "1.0.0",
   "description": "A beginner-friendly Open Source Contribution Assistant.",
-  "main": "script.js",
+  "main": "server/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server/server.js"
