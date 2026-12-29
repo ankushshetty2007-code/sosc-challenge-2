@@ -1,105 +1,197 @@
-
 # ContribEasy
 
-A beginner-friendly Open Source Contribution Assistant.
+**A beginner-friendly assistant for finding and understanding open-source contributions.**
 
-## About the Project
+ContribEasy helps developers who are new to open source take their first steps. Instead of searching through large repositories without knowing where to begin, users can find beginner-friendly GitHub issues, understand what an issue is asking, and keep track of the contribution workflow.
 
-ContribEasy helps beginners discover open-source GitHub issues and understand how to make their first contribution.
+## The Problem
 
-The application uses the GitHub REST API to retrieve public repository issues.
+Getting started with open source can be confusing for beginners. It is not always clear:
+- Which issues are suitable for a first contribution.
+- What a GitHub issue is asking them to do.
+- Which Git commands are needed to fork, clone, create a branch, and submit a pull request.
+- Which contribution steps they have already completed.
+
+## The Solution
+
+ContribEasy brings these steps together in one simple interface.
 
 ## Features
 
-- Search public GitHub repositories.
-- Fetch open issues using the GitHub REST API.
-- Display issue titles, descriptions and labels.
-- Filter issues using beginner-related labels.
-- Open original issues directly on GitHub.
-- Learn the six steps of open-source contribution.
-- Track contribution progress using an interactive checklist.
-- Save checklist progress using browser localStorage.
-- Responsive single-page design.
+- **GitHub issue discovery:** Search public GitHub repositories and retrieve their open issues.
+- **Beginner-friendly filtering:** Find issues using labels such as `good first issue`, `beginner`, `easy`, and `help wanted`.
+- **Issue details:** View useful issue information and open the original issue on GitHub.
+- **AI issue explanations:** Ask the AI feature to explain an issue in simpler language.
+- **Contribution checklist:** Follow a step-by-step checklist for the contribution process.
+- **Copyable Git commands:** Copy commands used during common Git and GitHub steps.
+- **Saved progress:** Checklist progress is stored in the browser using `localStorage`.
 
-## Technologies Used
+## Tech Stack
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
+- Node.js
+- Express
 - GitHub REST API
-- Browser localStorage
+- OpenRouter API
+- dotenv
 
 ## Project Structure
 
 ```text
-ContribEasy/
-│
-├── index.html
-├── style.css
-├── script.js
-├── README.md
+sosc-challenge-2/
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── server/
+│   └── server.js
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
 ├── AI-LOG.md
-└── .gitignore
+├── ai-session.md
+└── README.md
 ```
 
-## How to Run
+## Requirements
 
-1. Download or clone this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in your browser.
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- npm
+- A modern web browser
+- An OpenRouter API key for the AI explanation feature
 
-For the recommended development experience, use the VS Code Live Server extension.
+Check your installation:
 
-No backend server or database is required.
+```bash
+node --version
+npm --version
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ankushshetty2007-code/sosc-challenge-2.git
+cd sosc-challenge-2
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure the API key
+
+Create a `.env` file in the project root.
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and add your OpenRouter API key using the variable names provided in `.env.example`.
+
+Example:
+
+```env
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=your_model_id
+PORT=5000
+```
+
+Use the exact variable names and model configured in your project.
+
+Get an API key from [OpenRouter](https://openrouter.ai/).
+
+**Important:** Never upload your actual `.env` file or expose your API key publicly.
+
+### 4. Start the backend
+
+From the project root, run:
+
+```bash
+node server/server.js
+```
+
+The backend should start on the configured port (expected default: `5000`).
+
+Keep this terminal running.
+
+### 5. Open the frontend
+
+Open:
+
+```text
+frontend/index.html
+```
+
+You can open it directly in your browser or use the Live Server extension in VS Code.
 
 ## How to Use
 
-1. Open ContribEasy.
-2. Enter a GitHub repository in owner/repository format.
-3. Click Search.
-4. Browse the available open issues.
-5. Select Beginner-Friendly Only to filter issues by labels.
-6. Click View Issue to open an issue on GitHub.
-7. Follow the contribution guide.
-8. Track your progress using the checklist.
+1. Open ContribEasy in your browser.
+2. Enter a public GitHub repository.
+3. Search for its open issues.
+4. Use beginner-friendly filters to find suitable issues.
+5. Open an issue on GitHub to understand its requirements.
+6. Use the AI explanation feature if you need help understanding the issue.
+7. Follow the contribution checklist.
+8. Copy Git commands when needed.
+9. Mark completed steps and track your progress.
 
-## GitHub API
+## AI Feature
 
-ContribEasy uses the following public GitHub API endpoint:
+ContribEasy includes an AI-powered issue explanation feature.
 
-```text
-GET https://api.github.com/repos/{owner}/{repo}/issues?state=open&per_page=30
-```
+The frontend sends selected issue details to the Express backend. The backend communicates with OpenRouter and returns an explanation generated by the configured AI model.
 
-The application excludes pull requests from the issue results.
+To use this feature:
 
-Unauthenticated GitHub API requests have rate limits.
+1. Create an OpenRouter account.
+2. Generate an API key.
+3. Add the key to your local `.env` file.
+4. Configure the model using the variable in `.env.example`.
+5. Start the backend.
+6. Use the AI explanation option on an issue.
 
-## Beginner-Friendly Labels
+The API key is stored on the backend and is not exposed in frontend JavaScript.
 
-The application checks for these labels:
+<!-- Add a screenshot of the working AI feature before submission.
+Example:
+![ContribEasy AI Explanation](docs/ai-explanation.png)
+-->
 
-- good first issue
-- beginner
-- easy
-- help wanted
+## Security
 
-The filter is based on issue labels and does not guarantee that an issue is suitable for every beginner.
+- Store API keys in `.env`.
+- Ensure `.env` is included in `.gitignore`.
+- Commit only `.env.example` with placeholder values.
+- If an API key is accidentally pushed to GitHub, revoke it immediately and generate a new one.
 
-## Data Storage
+## Limitations
 
-Checklist progress is saved locally in the browser using localStorage.
-
-It is not synchronized between different browsers or devices.
+- Issue results depend on GitHub's public API.
+- AI explanations are suggestions. Always read the original issue and repository contribution guidelines.
+- The AI feature requires an internet connection and a valid API key.
+- Checklist progress is stored locally in the browser and is not synchronized between devices.
 
 ## Future Improvements
 
-- Add more advanced issue filters.
-- Add repository search suggestions.
-- Add sorting by issue creation date.
-- Add GitHub authentication.
-- Add more learning resources.
+- Add programming-language-based issue filters.
+- Add user accounts and cloud-synced progress.
+- Improve recommendations based on user skills.
+- Improve API error handling and AI model availability handling.
 
-## Author
+## Repository
 
-Created as part of SOSC Challenge 2.
+[GitHub Repository](https://github.com/ankushshetty2007-code/sosc-challenge-2)
+
+---
+
+**Built as part of SOSC Challenge 2.**
